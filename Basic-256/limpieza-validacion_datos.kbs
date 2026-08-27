@@ -1,0 +1,94 @@
+totalLineas = 0
+lineasValidas = 0
+lineasInvalidas = 0
+
+fIn = 1
+fOut = 2
+
+open fIn, "datos_entrada.csv"
+open fOut, "C:\Users\HP\Desktop\Proyecto1Paradigmas\Fortran\datos_limpios.csv"
+
+writeline fOut, "ID,ESTACION,TEMP,PRECIP,VIENTO,BATERIA"
+
+linea$ = readline(fIn)
+
+while not eof(fIn)
+    linea$ = readline(fIn)
+
+    if linea$ = "" then goto siguiente
+    
+    totalLineas = totalLineas + 1
+    
+    partes = explode(linea$, ",")
+    
+    if length(partes) < 6 then
+        print "Linea "; totalLineas; ": RECHAZADA - campos insuficientes"
+        lineasInvalidas = lineasInvalidas + 1
+        goto siguiente
+    end if
+
+    id$ = partes[0]
+    estacion$ = partes[1]
+    tempStr$ = partes[2]
+    precipStr$ = partes[3]
+    vientoStr$ = partes[4]
+    bateriaStr$ = partes[5]
+
+    if tempStr$ = "" or precipStr$ = "" or vientoStr$ = "" or bateriaStr$ = "" then
+        print "Linea "; totalLineas; ": RECHAZADA - campo vacio"
+        lineasInvalidas = lineasInvalidas + 1
+        goto siguiente
+    end if
+
+    temp = float(tempStr$)
+    precip = float(precipStr$)
+    viento = float(vientoStr$)
+    bateria = float(bateriaStr$)
+    
+    valido = 1
+    
+    if temp < -50 or temp > 60 then
+        valido = 0
+        print "Linea "; totalLineas; ": RECHAZADA - temperatura invalida: "; temp
+    end if
+    
+    if precip < 0 then
+        valido = 0
+        print "Linea "; totalLineas; ": RECHAZADA - precipitacion negativa: "; precip
+    end if
+    
+    if viento < 0 then
+        valido = 0
+        print "Linea "; totalLineas; ": RECHAZADA - viento negativo: "; viento
+    end if
+    
+    if bateria < 0 or bateria > 100 then
+        valido = 0
+        print "Linea "; totalLineas; ": RECHAZADA - bateria invalida: "; bateria
+    end if
+    
+    if valido = 0 then
+        lineasInvalidas = lineasInvalidas + 1
+        goto siguiente
+    end if
+    
+    lineaSalida$ = id$ + "," + estacion$ + "," + string(temp) + "," + string(precip) + "," + string(viento) + "," + string(bateria)
+    writeline fOut, lineaSalida$
+    
+    print "Linea "; totalLineas; ": VALIDA - "; estacion$
+    lineasValidas = lineasValidas + 1
+    
+siguiente:
+end while
+
+close fIn
+close fOut
+
+print ""
+print "========== RESUMEN =========="
+print "Total de lineas procesadas: "; totalLineas
+print "Registros validos: "; lineasValidas
+print "Registros invalidos: "; lineasInvalidas
+print "============================="
+print ""
+print "Archivo limpio guardado"
