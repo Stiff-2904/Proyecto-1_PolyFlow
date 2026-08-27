@@ -27,7 +27,7 @@ public class Main {
                 }
             }
 
-            escribirAlertas("../../c++/alertas.txt", alertas);
+            escribirAlertas("../../c++/Verficacion_Integridad/Verficacion_Integridad/alertas.txt", alertas);
             System.out.println("[JAVA] Pipeline Java completado. alertas.txt generado.");
 
         } catch (Exception e) {

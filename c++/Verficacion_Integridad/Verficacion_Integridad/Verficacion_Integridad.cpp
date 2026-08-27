@@ -85,7 +85,7 @@ int main() {
 
     inputFile.close();
 
-    ofstream outputFile("resultado_final.txt");
+    ofstream outputFile("../../../resultado_final.txt");
     if (!outputFile.is_open()) {
         cerr << "Error: No se pudo crear resultado_final.txt" << endl;
         return 1;
