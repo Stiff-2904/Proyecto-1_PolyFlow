@@ -1,0 +1,11 @@
+Calculando checksum...
+  Posicion 1: COTO|TEMP_MAX = 10 | Checksum parcial: 11
+  Posicion 2: GOLFITO|TEMP_MAX = 10 | Checksum parcial: 23
+  Posicion 3: GOLFITO|PRECIP_TOTAL = 28 | Checksum parcial: 48
+  Posicion 4: CORREDORES|TEMP_MAX = 10 | Checksum parcial: 62
+  Posicion 5: CORREDORES|PRECIP_TOTAL = 28 | Checksum parcial: 95
+  Posicion 6: CORREDORES|VIENTO_MAX = 30 | Checksum parcial: 123
+Proceso completado.
+Total alertas: 6
+Checksum final: 123
+Resultado guardado en: resultado_final.txt
