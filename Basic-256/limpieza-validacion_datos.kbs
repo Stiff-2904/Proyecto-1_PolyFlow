@@ -1,94 +1,94 @@
-totalLineas = 0
-lineasValidas = 0
-lineasInvalidas = 0
+totalLines = 0
+validLines = 0
+invalidLines = 0
 
-fIn = 1
-fOut = 2
+fileIn = 1
+fileOut = 2
 
-open fIn, "datos_entrada.csv"
-open fOut, "C:\Users\HP\Desktop\Proyecto1Paradigmas\Fortran\datos_limpios.csv"
+open fileIn, "datos_entrada.csv"
+open fileOut, "..\Fortran\datos_limpios.csv"
 
-writeline fOut, "ID,ESTACION,TEMP,PRECIP,VIENTO,BATERIA"
+writeline fileOut, "ID,ESTACION,TEMP,PRECIP,VIENTO,BATERIA"
 
-linea$ = readline(fIn)
+line$ = readline(fileIn)
 
-while not eof(fIn)
-    linea$ = readline(fIn)
+while not eof(fileIn)
+    line$ = readline(fileIn)
 
-    if linea$ = "" then goto siguiente
+    if line$ = "" then goto nextLine
     
-    totalLineas = totalLineas + 1
+    totalLines = totalLines + 1
     
-    partes = explode(linea$, ",")
+    parts = explode(line$, ",")
     
-    if length(partes) < 6 then
-        print "Linea "; totalLineas; ": RECHAZADA - campos insuficientes"
-        lineasInvalidas = lineasInvalidas + 1
-        goto siguiente
+    if length(parts) < 6 then
+        print "Linea "; totalLines; ": RECHAZADA - campos insuficientes"
+        invalidLines = invalidLines + 1
+        goto nextLine
     end if
 
-    id$ = partes[0]
-    estacion$ = partes[1]
-    tempStr$ = partes[2]
-    precipStr$ = partes[3]
-    vientoStr$ = partes[4]
-    bateriaStr$ = partes[5]
+    id$ = parts[0]
+    station$ = parts[1]
+    tempStr$ = parts[2]
+    precipStr$ = parts[3]
+    windStr$ = parts[4]
+    batteryStr$ = parts[5]
 
-    if tempStr$ = "" or precipStr$ = "" or vientoStr$ = "" or bateriaStr$ = "" then
-        print "Linea "; totalLineas; ": RECHAZADA - campo vacio"
-        lineasInvalidas = lineasInvalidas + 1
-        goto siguiente
+    if tempStr$ = "" or precipStr$ = "" or windStr$ = "" or batteryStr$ = "" then
+        print "Linea "; totalLines; ": RECHAZADA - campo vacio"
+        invalidLines = invalidLines + 1
+        goto nextLine
     end if
 
     temp = float(tempStr$)
     precip = float(precipStr$)
-    viento = float(vientoStr$)
-    bateria = float(bateriaStr$)
+    wind = float(windStr$)
+    battery = float(batteryStr$)
     
-    valido = 1
+    isValid = 1
     
     if temp < -50 or temp > 60 then
-        valido = 0
-        print "Linea "; totalLineas; ": RECHAZADA - temperatura invalida: "; temp
+        isValid = 0
+        print "Linea "; totalLines; ": RECHAZADA - temperatura invalida: "; temp
     end if
     
     if precip < 0 then
-        valido = 0
-        print "Linea "; totalLineas; ": RECHAZADA - precipitacion negativa: "; precip
+        isValid = 0
+        print "Linea "; totalLines; ": RECHAZADA - precipitacion negativa: "; precip
     end if
     
-    if viento < 0 then
-        valido = 0
-        print "Linea "; totalLineas; ": RECHAZADA - viento negativo: "; viento
+    if wind < 0 then
+        isValid = 0
+        print "Linea "; totalLines; ": RECHAZADA - viento negativo: "; wind
     end if
     
-    if bateria < 0 or bateria > 100 then
-        valido = 0
-        print "Linea "; totalLineas; ": RECHAZADA - bateria invalida: "; bateria
+    if battery < 0 or battery > 100 then
+        isValid = 0
+        print "Linea "; totalLines; ": RECHAZADA - bateria invalida: "; battery
     end if
     
-    if valido = 0 then
-        lineasInvalidas = lineasInvalidas + 1
-        goto siguiente
+    if isValid = 0 then
+        invalidLines = invalidLines + 1
+        goto nextLine
     end if
     
-    lineaSalida$ = id$ + "," + estacion$ + "," + string(temp) + "," + string(precip) + "," + string(viento) + "," + string(bateria)
-    writeline fOut, lineaSalida$
+    outputLine$ = id$ + "," + station$ + "," + string(temp) + "," + string(precip) + "," + string(wind) + "," + string(battery)
+    writeline fileOut, outputLine$
     
-    print "Linea "; totalLineas; ": VALIDA - "; estacion$
-    lineasValidas = lineasValidas + 1
+    print "Linea "; totalLines; ": VALIDA - "; station$
+    validLines = validLines + 1
     
-siguiente:
+nextLine:
 end while
 
-close fIn
-close fOut
+close fileIn
+close fileOut
 
 print ""
-print "========== RESUMEN =========="
-print "Total de lineas procesadas: "; totalLineas
-print "Registros validos: "; lineasValidas
-print "Registros invalidos: "; lineasInvalidas
-print "============================="
+print "RESUMEN "
+print "Total de lineas procesadas: "; totalLines
+print "Registros validos: "; validLines
+print "Registros invalidos: "; invalidLines
+print ""
 print ""
 print "Archivo limpio guardado"

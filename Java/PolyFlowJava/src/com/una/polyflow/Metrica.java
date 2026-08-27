@@ -21,8 +21,7 @@ public class Metrica {
         this.vientoMax = vientoMax;
         this.bateriaProm = bateriaProm;
     }
-
-    // Getters
+    
     public String getEstacion() { return estacion; }
     public double getTempProm() { return tempProm; }
     public double getTempMax() { return tempMax; }

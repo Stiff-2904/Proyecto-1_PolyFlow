@@ -1,73 +1,73 @@
-program calcular_metricas
+program calculate_metrics
     implicit none
 
-    type :: EstacionData
-        character(len=20) :: nombre
-        integer :: cantidad
-        real :: temp_sum, temp_max, temp_min
-        real :: precip_total
-        real :: viento_sum, viento_max
-        real :: bateria_sum
+    type :: StationData
+        character(len=20) :: name
+        integer :: count
+        real :: tempSum, tempMax, tempMin
+        real :: precipTotal
+        real :: windSum, windMax
+        real :: batterySum
     end type
 
-    type(EstacionData), dimension(100) :: estaciones
-    integer :: num_estaciones, i, j, io_status
-    logical :: encontrada
-    character(len=100) :: linea_encabezado
+    type(StationData), dimension(100) :: stations
+    integer :: numStations, i, j, ioStatus
+    logical :: found
+    character(len=100) :: headerLine
 
-    integer :: id
-    character(len=20) :: estacion
-    real :: temp, precip, viento, bateria
+    integer :: stationId
+    character(len=20) :: station
+    real :: temp, precip, wind, battery
 
-    num_estaciones = 0
+    numStations = 0
 
-    open(unit=10, file='datos_limpios.csv', status='old', action='read', iostat=io_status)
-    if (io_status /= 0) then
+    open(unit=10, file='datos_limpios.csv', status='old', action='read', iostat=ioStatus)
+    if (ioStatus /= 0) then
         print *, "ERROR: No se pudo abrir datos_limpios.csv"
         stop
     end if
 
-    read(10, '(A)') linea_encabezado
+    read(10, '(A)') headerLine
 
     do
-        read(10, *, iostat=io_status) id, estacion, temp, precip, viento, bateria
+        read(10, *, iostat=ioStatus) stationId, station, temp, precip, wind, battery
 
-        if (io_status /= 0) exit
+        if (ioStatus /= 0) exit
 
-        encontrada = .false.
-        do j = 1, num_estaciones
-            if (trim(estaciones(j)%nombre) == trim(estacion)) then
-                encontrada = .true.
+        found = .false.
+        do j = 1, numStations
+            if (trim(stations(j)%name) == trim(station)) then
+                found = .true.
                 exit
             end if
         end do
 
-        if (.not. encontrada) then
-            num_estaciones = num_estaciones + 1
-            estaciones(num_estaciones)%nombre = estacion
-            estaciones(num_estaciones)%cantidad = 0
-            estaciones(num_estaciones)%temp_sum = 0.0
-            estaciones(num_estaciones)%temp_max = -999.0
-            estaciones(num_estaciones)%temp_min = 999.0
-            estaciones(num_estaciones)%precip_total = 0.0
-            estaciones(num_estaciones)%viento_sum = 0.0
-            estaciones(num_estaciones)%viento_max = -999.0
-            estaciones(num_estaciones)%bateria_sum = 0.0
-            j = num_estaciones
+        if (.not. found) then
+            numStations = numStations + 1
+            stations(numStations)%name = station
+            stations(numStations)%count = 0
+            stations(numStations)%tempSum = 0.0
+            stations(numStations)%tempMax = -999.0
+            stations(numStations)%tempMin = 999.0
+            stations(numStations)%precipTotal = 0.0
+            stations(numStations)%windSum = 0.0
+            stations(numStations)%windMax = -999.0
+            stations(numStations)%batterySum = 0.0
+            j = numStations
         end if
 
-        estaciones(j)%cantidad = estaciones(j)%cantidad + 1
+        stations(j)%count = stations(j)%count + 1
 
-        estaciones(j)%temp_sum = estaciones(j)%temp_sum + temp
-        if (temp > estaciones(j)%temp_max) estaciones(j)%temp_max = temp
-        if (temp < estaciones(j)%temp_min) estaciones(j)%temp_min = temp
+        stations(j)%tempSum = stations(j)%tempSum + temp
+        if (temp > stations(j)%tempMax) stations(j)%tempMax = temp
+        if (temp < stations(j)%tempMin) stations(j)%tempMin = temp
 
-        estaciones(j)%precip_total = estaciones(j)%precip_total + precip
+        stations(j)%precipTotal = stations(j)%precipTotal + precip
 
-        estaciones(j)%viento_sum = estaciones(j)%viento_sum + viento
-        if (viento > estaciones(j)%viento_max) estaciones(j)%viento_max = viento
+        stations(j)%windSum = stations(j)%windSum + wind
+        if (wind > stations(j)%windMax) stations(j)%windMax = wind
 
-        estaciones(j)%bateria_sum = estaciones(j)%bateria_sum + bateria
+        stations(j)%batterySum = stations(j)%batterySum + battery
 
     end do
 
@@ -77,23 +77,23 @@ program calcular_metricas
 
     write(20, '(A)') 'ESTACION,CANTIDAD,TEMP_PROM,TEMP_MAX,TEMP_MIN,PRECIP_TOTAL,VIENTO_PROM,VIENTO_MAX,BATERIA_PROM'
 
-    do i = 1, num_estaciones
+    do i = 1, numStations
         write(20, '(A, ",", I2, ",", F6.2, ",", F6.2, ",", F6.2, ",", F8.2, ",", F6.2, ",", F6.2, ",", F6.2)') &
-            trim(estaciones(i)%nombre), &
-            estaciones(i)%cantidad, &
-            estaciones(i)%temp_sum / estaciones(i)%cantidad, &
-            estaciones(i)%temp_max, &
-            estaciones(i)%temp_min, &
-            estaciones(i)%precip_total, &
-            estaciones(i)%viento_sum / estaciones(i)%cantidad, &
-            estaciones(i)%viento_max, &
-            estaciones(i)%bateria_sum / estaciones(i)%cantidad
+            trim(stations(i)%name), &
+            stations(i)%count, &
+            stations(i)%tempSum / stations(i)%count, &
+            stations(i)%tempMax, &
+            stations(i)%tempMin, &
+            stations(i)%precipTotal, &
+            stations(i)%windSum / stations(i)%count, &
+            stations(i)%windMax, &
+            stations(i)%batterySum / stations(i)%count
     end do
 
     close(20)
 
-    print *, "========================================="
+    print *, " "
     print *, "FORTRAN: Procesamiento numérico completado."
-    print *, "========================================="
+    print *, " "
 
-end program calcular_metricas
+end program calculate_metrics
